@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#06101f">
+  <meta name="description" content="ဖုန်းကိုလှည့်ပြီး သဲစီးတဲ့ဘက်ကို ပြောင်းနိုင်တဲ့ တစ်နာရီစာ သဲနာရီ">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="သဲနာရီ">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preload" href="type/numbers.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <title>သဲနာရီ • တစ်နာရီ</title>
+</head>
+<body>
+<div id="world">
+  <canvas id="desert" aria-hidden="true"></canvas>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <header>
+    <h1><img src="mark.svg" width="33" height="33" alt="">သဲနာရီ</h1>
+    <button type="button" id="sensor" role="switch" aria-checked="false" aria-label="ဖုန်းလှည့်စနစ်" title="ဖုန်းလှည့်စနစ် ဖွင့်ရန်">
+      <svg viewBox="0 0 28 28" aria-hidden="true">
+        <g transform="rotate(27,14,14)"><rect x="8.6" y="4.7" width="10.8" height="18.6" rx="2.1"/><path d="M13 20.4h2"/></g>
+        <path d="M3.3 15.2A10.6 10.6 0 0 1 8.7 4.8M4.6 4.1l4.6.1-.9 4.3M24.7 12.8a10.6 10.6 0 0 1-5.4 10.4M23.4 23.9l-4.6-.1.9-4.3"/>
+      </svg>
+      <span>ဖုန်းလှည့်စနစ်</span><i class="toggle"></i>
+    </button>
+  </header>
+  <main>
+    <div id="stage">
+      <canvas id="glass" tabindex="0" role="slider" aria-label="သဲနာရီကို ဖိဆွဲပြီး လှည့်ပါ" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0" aria-valuetext="0°"></canvas>
+    </div>
+    <section id="panel" aria-label="အချိန်နှင့် ထိန်းချုပ်မှု">
+      <div class="readout">
+        <span class="flourish" aria-hidden="true"></span>
+        <time id="clock" role="timer" datetime="PT1H" aria-label="ကျန်ချိန် 01:00:00"><span id="hh">01</span><i></i><span id="mm">00</span><i></i><span id="ss">00</span></time>
+        <span class="flourish" aria-hidden="true"></span>
+      </div>
+      <div id="controls">
+        <button type="button" id="flip" aria-label="သဲနာရီ ပြန်လှန်ရန်" title="သဲနာရီ ပြန်လှန်ရန် (F)">
+          <span class="disc">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <path d="M4.4 13.1A11.95 11.95 0 0 1 24 7.1l2 2.1M26 3.5v5.7h-5.6M27.6 18.9A11.95 11.95 0 0 1 8 24.9l-2-2.1M6 28.5v-5.7h5.6"/>
+              <path d="M12 9.8h8m-8 12.4h8m-7.1-12.4c0 4.2 1.9 4.7 3.1 6.2-1.2 1.5-3.1 2-3.1 6.2m6.2 0c0-4.2-1.9-4.7-3.1-6.2 1.2-1.5 3.1-2 3.1-6.2" stroke-width="1.5"/>
+            </svg>
+          </span><span class="label">ပြန်လှန်</span>
+        </button>
+        <button type="button" id="pause" aria-label="ခဏရပ်ရန်" title="ခဏရပ်ရန် (Space)">
+          <span class="disc">
+            <svg class="stopIcon" viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="5" width="6.1" height="22" rx="2"/><rect x="18.9" y="5" width="6.1" height="22" rx="2"/></svg>
+            <svg class="playIcon" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 5.9Q8 2.5 11.2 4.3L28 14.4Q30.5 16 28 17.6L11.2 27.7Q8 29.5 8 26.1Z"/></svg>
+          </span><span class="label">ခဏရပ်</span>
+        </button>
+        <button type="button" id="reset" aria-label="တစ်နာရီ အစမှပြန်စရန်" title="အစမှ ပြန်စရန် (R)">
+          <span class="disc">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <path d="M5.1 5.4v6.3h6.3M5.5 11.3A11.4 11.4 0 1 1 5 19.1"/><path d="M16 9.2V16l4.6 2.7"/>
+            </svg>
+          </span><span class="label">ပြန်စ</span>
+        </button>
+      </div>
+    </section>
+  </main>
+  <div id="notice" role="status" aria-live="polite" hidden></div>
+</div>
+<script src="physics.js"></script>
+<script src="desert.js"></script>
+<script src="glass.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
